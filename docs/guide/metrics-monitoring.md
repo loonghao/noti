@@ -40,7 +40,7 @@ The health endpoint provides a holistic view of service status, including depend
     },
     "providers": {
       "status": "up",
-      "detail": "125 registered"
+      "detail": "126 registered"
     }
   }
 }
@@ -113,7 +113,7 @@ The metrics endpoint returns a comprehensive snapshot of server operational stat
     "total": 1022
   },
   "providers": {
-    "total_registered": 125,
+    "total_registered": 126,
     "with_attachment_support": 15
   },
   "uptime_seconds": 86400,

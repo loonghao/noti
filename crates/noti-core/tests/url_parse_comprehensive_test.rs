@@ -779,6 +779,22 @@ fn test_kavenegar() {
     assert_eq!(parsed.config.get("to"), Some("+1234"));
 }
 
+// ======================== Faraz SMS ========================
+
+#[rstest]
+fn test_farazsms() {
+    let parsed = parse_notification_url("farazsms://apikey/sender/+1234").unwrap();
+    assert_eq!(parsed.scheme, "farazsms");
+    assert_eq!(parsed.config.get("api_key"), Some("apikey"));
+    assert_eq!(parsed.config.get("from"), Some("sender"));
+    assert_eq!(parsed.config.get("to"), Some("+1234"));
+}
+
+#[rstest]
+fn test_farazsms_missing_api_key() {
+    assert!(parse_notification_url("farazsms://").is_err());
+}
+
 // ======================== LaMetric ========================
 
 #[rstest]

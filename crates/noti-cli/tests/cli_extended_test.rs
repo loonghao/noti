@@ -202,6 +202,7 @@ fn test_providers_info_nonexistent_json() {
 #[case("webhook")]
 #[case("feishu")]
 #[case("dingtalk")]
+#[case("farazsms")]
 fn test_providers_info_various(#[case] provider_name: &str) {
     Command::cargo_bin("noti")
         .unwrap()
@@ -692,6 +693,86 @@ fn test_send_dry_run_json() {
         .stdout(predicate::str::contains("\"status\": \"dry_run\""))
         .stdout(predicate::str::contains("\"valid\": true"))
         .stdout(predicate::str::contains("\"provider\": \"wecom\""));
+}
+
+#[rstest]
+fn test_send_dry_run_farazsms_provider_params() {
+    Command::cargo_bin("noti")
+        .unwrap()
+        .args([
+            "send",
+            "--message",
+            "test message",
+            "--provider",
+            "farazsms",
+            "--param",
+            "api_key=test-api-key",
+            "--param",
+            "from=3000505",
+            "--param",
+            "to=09121234567",
+            "--dry-run",
+        ])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("dry-run"));
+}
+
+#[rstest]
+fn test_send_dry_run_farazsms_url() {
+    Command::cargo_bin("noti")
+        .unwrap()
+        .args([
+            "--json",
+            "send",
+            "--message",
+            "test message",
+            "--to",
+            "farazsms://test-api-key/3000505/09121234567",
+            "--dry-run",
+        ])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("\"status\": \"dry_run\""))
+        .stdout(predicate::str::contains("\"valid\": true"))
+        .stdout(predicate::str::contains("\"provider\": \"farazsms\""));
+}
+
+#[rstest]
+fn test_config_set_farazsms_profile() {
+    let temp_dir = tempfile::tempdir().unwrap();
+    let config_path = temp_dir.path().join("config.toml");
+    let config_str = config_path.to_str().unwrap();
+
+    Command::cargo_bin("noti")
+        .unwrap()
+        .env("NOTI_CONFIG", config_str)
+        .args([
+            "config",
+            "set",
+            "--name",
+            "my-farazsms",
+            "--provider",
+            "farazsms",
+            "--param",
+            "api_key=test-api-key",
+            "--param",
+            "from=3000505",
+            "--param",
+            "to=09121234567",
+        ])
+        .assert()
+        .success();
+
+    Command::cargo_bin("noti")
+        .unwrap()
+        .env("NOTI_CONFIG", config_str)
+        .args(["config", "get", "my-farazsms"])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("farazsms"))
+        .stdout(predicate::str::contains("api_key"))
+        .stdout(predicate::str::contains("to"));
 }
 
 #[rstest]

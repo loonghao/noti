@@ -8,7 +8,7 @@ fn test_register_all_providers_count() {
     noti_providers::register_all_providers(&mut registry);
 
     let all = registry.all_providers();
-    assert_eq!(all.len(), 125, "expected 125 providers, got {}", all.len());
+    assert_eq!(all.len(), 126, "expected 126 providers, got {}", all.len());
 }
 
 #[rstest]
@@ -215,6 +215,7 @@ fn test_get_by_scheme_all_providers() {
 #[case("clickatell")]
 #[case("bulksms")]
 #[case("kavenegar")]
+#[case("farazsms")]
 #[case("messagebird")]
 #[case("plivo")]
 #[case("burstsms")]

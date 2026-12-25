@@ -618,7 +618,7 @@ The `/health` endpoint provides service status including dependency health.
   "uptime_seconds": 3600,
   "dependencies": {
     "queue": {"status": "up", "detail": "queued=5 processing=2 completed=100"},
-    "providers": {"status": "up", "detail": "125 registered"}
+    "providers": {"status": "up", "detail": "126 registered"}
   }
 }
 ```

@@ -15,7 +15,7 @@ curl -s http://localhost:3000/health | jq .
   "uptime_seconds": 3600,
   "dependencies": {
     "queue": { "status": "up", "detail": "queued=5 processing=2 completed=100" },
-    "providers": { "status": "up", "detail": "125 registered" }
+    "providers": { "status": "up", "detail": "126 registered" }
   }
 }
 ```
@@ -81,7 +81,7 @@ If the stats call fails (e.g., SQLite connection lost), the queue status becomes
 The health check counts registered providers via `registry.all_providers().len()`. If at least one provider is registered, the status is `"up"`:
 
 ```
-125 registered
+126 registered
 ```
 
 If zero providers are registered (which should not happen in normal operation), the status is `"down"`.

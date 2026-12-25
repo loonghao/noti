@@ -1,6 +1,6 @@
 # SMS & Messaging Providers
 
-17 providers for SMS and messaging services.
+18 providers for SMS and messaging services.
 
 | Provider | Scheme | Description |
 |:---------|:-------|:------------|
@@ -11,6 +11,7 @@
 | Clickatell | `clickatell://` | Clickatell SMS/messaging gateway |
 | BulkSMS | `bulksms://` | BulkSMS gateway via REST API v2 |
 | Kavenegar | `kavenegar://` | Kavenegar SMS gateway (Iran) |
+| Faraz SMS | `farazsms://` | Faraz SMS gateway (Iran) |
 | MessageBird | `msgbird://` | MessageBird SMS via REST API |
 | Plivo | `plivo://` | Plivo SMS via REST API |
 | BurstSMS | `burstsms://` | BurstSMS (Transmit SMS) gateway |

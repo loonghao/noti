@@ -9,7 +9,7 @@ noti/
 ├── crates/
 │   ├── noti-cli/        # CLI binary
 │   ├── noti-core/       # Core abstractions
-│   ├── noti-providers/  # 125 provider implementations
+│   ├── noti-providers/  # 126 provider implementations
 │   ├── noti-queue/      # Async message queue for background processing
 │   └── noti-server/     # REST API server
 ├── docs/                # VitePress documentation (this site)
@@ -45,7 +45,7 @@ Core abstractions shared across the workspace:
 
 ### `noti-providers`
 
-All 125 provider implementations, one file per provider. Each provider:
+All 126 provider implementations, one file per provider. Each provider:
 
 1. Implements the `NotifyProvider` trait
 2. Registers itself with the `ProviderRegistry`

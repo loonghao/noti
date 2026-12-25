@@ -173,6 +173,7 @@ noti always returns structured output when `--json` is used:
 | Clickatell | `clickatell://` | Clickatell SMS/messaging gateway |
 | BulkSMS | `bulksms://` | BulkSMS gateway via REST API v2 |
 | Kavenegar | `kavenegar://` | Kavenegar SMS gateway (Iran) |
+| Faraz SMS | `farazsms://` | Faraz SMS gateway (Iran) |
 | MessageBird | `msgbird://` | MessageBird SMS via REST API |
 | Plivo | `plivo://` | Plivo SMS via REST API |
 | BurstSMS | `burstsms://` | BurstSMS (Transmit SMS) gateway |

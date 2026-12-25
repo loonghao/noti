@@ -22,7 +22,7 @@ noti --json providers info wecom
 |:---------|:------|:------------|
 | [Chat & IM](/providers/chat) | 22 | WeCom, Feishu, Slack, Telegram, Discord, Teams, and more |
 | [Push Notifications](/providers/push) | 20 | Pushover, ntfy, Gotify, Bark, PushDeer, and more |
-| [SMS & Messaging](/providers/sms) | 17 | Twilio, Vonage, Sinch, Clickatell, and more |
+| [SMS & Messaging](/providers/sms) | 18 | Twilio, Vonage, Sinch, Clickatell, and more |
 | [Email](/providers/email) | 8 | SMTP, Mailgun, SendGrid, Resend, and more |
 | [Webhooks](/providers/webhooks) | 4 | Generic HTTP, JSON, Form, XML webhooks |
 | [Incident & Automation](/providers/incident) | 7 | IFTTT, PagerDuty, Opsgenie, and more |

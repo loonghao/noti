@@ -60,6 +60,7 @@
 | Clickatell | `clickatell://<api_key>/<to>` | `api_key` (required), `to`, `from` (optional) |
 | BulkSMS | `bulksms://<token_id>:<secret>@<from>/<to>` | `token_id`, `token_secret`, `to` (required), `from` (optional) |
 | Kavenegar | `kavenegar://<api_key>/<from>/<to>` | `api_key` (required), `to`, `from` (optional) |
+| Faraz SMS | `farazsms://<api_key>/<from>/<to>` | `api_key`, `from`, `to` (required) |
 | AWS SES | `ses://<access_key>:<secret>@<region>/<from>/<to>` | `access_key`, `secret_key`, `region`, `from`, `to` (required), `cc`, `bcc`, `from_name` (optional) |
 | AWS SNS | `sns://<access_key>:<secret>@<region>/<topic_arn>` | `access_key`, `secret_key`, `region`, `topic_arn` (required), `subject` (optional) |
 | LaMetric | `lametric://<api_key>@<host>` | `api_key`, `host` (required), `icon`, `sound`, `priority`, `cycles` (optional) |
@@ -607,6 +608,14 @@ noti send --to "kavenegar://<api_key>/10004346/09121234567" --message "Hello"
 ```
 
 Parameters: `api_key` (required), `to` (required — recipient phone), `from` (optional — line number)
+
+### Faraz SMS
+
+```bash
+noti send --to "farazsms://<api_key>/3000505/09121234567" --message "Hello"
+```
+
+Parameters: `api_key` (required), `from` (required — sender line number), `to` (required — recipient phone)
 
 ### AWS SES (Simple Email Service)
 
