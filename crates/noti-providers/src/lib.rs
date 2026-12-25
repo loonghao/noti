@@ -18,6 +18,7 @@ pub mod dot;
 pub mod email;
 pub mod emby;
 pub mod enigma2;
+pub mod farazsms;
 pub mod fcm;
 pub mod feishu;
 pub mod flock;
@@ -223,6 +224,7 @@ pub fn register_all_providers(registry: &mut ProviderRegistry) {
     register!(clickatell::ClickatellProvider::new);
     register!(bulksms::BulkSmsProvider::new);
     register!(kavenegar::KavenegarProvider::new);
+    register!(farazsms::FarazSmsProvider::new);
     register!(messagebird::MessageBirdProvider::new);
     register!(plivo::PlivoProvider::new);
     register!(burstsms::BurstSmsProvider::new);

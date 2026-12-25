@@ -6,7 +6,7 @@
 
 ### 面向 AI Agent 与自动化的统一通知 CLI 工具
 
-*一条命令，125+ 服务，覆盖你需要的所有通道。*
+*一条命令，126+ 服务，覆盖你需要的所有通道。*
 
 <br/>
 
@@ -64,7 +64,7 @@ noti send --to "tg://BOT_TOKEN/CHAT_ID" --message "日报" --file report.pdf
 **🚀 CLI 优先设计**
 为 Agent 和脚本集成而生。一行命令，零配置文件。天然适配 AI Agent 的通知原语。
 
-**📡 125 个内置渠道**
+**📡 126 个内置渠道**
 聊天、短信、邮件、推送、Webhook、事件管理、IoT — 全部集成在单一静态链接二进制文件中。无插件，无扩展。
 
 **🔗 URL Scheme 寻址**
@@ -199,9 +199,9 @@ noti --json send --to "wecom://<key>" --message "部署完成"
 
 <br/>
 
-## 📡 支持的渠道 (125)
+## 📡 支持的渠道 (126)
 
-noti 内置 **125 个通知渠道**，覆盖 7 大类别。无需插件 — 全部编译进单一二进制文件。
+noti 内置 **126 个通知渠道**，覆盖 7 大类别。无需插件 — 全部编译进单一二进制文件。
 
 <details>
 <summary><strong>💬 聊天 & 即时通讯 — 22 个渠道</strong></summary>
@@ -266,7 +266,7 @@ noti 内置 **125 个通知渠道**，覆盖 7 大类别。无需插件 — 全�
 </details>
 
 <details>
-<summary><strong>📱 短信 & 消息 — 17 个渠道</strong></summary>
+<summary><strong>📱 短信 & 消息 — 18 个渠道</strong></summary>
 
 <br/>
 
@@ -279,6 +279,7 @@ noti 内置 **125 个通知渠道**，覆盖 7 大类别。无需插件 — 全�
 | Clickatell | `clickatell://` | Clickatell 短信/消息网关 |
 | BulkSMS | `bulksms://` | BulkSMS 短信网关 REST API v2 |
 | Kavenegar | `kavenegar://` | Kavenegar 短信网关 (伊朗) |
+| Faraz SMS | `farazsms://` | Faraz SMS 短信网关 (伊朗) |
 | MessageBird | `msgbird://` | MessageBird 短信 REST API |
 | Plivo | `plivo://` | Plivo 短信 REST API |
 | BurstSMS | `burstsms://` | BurstSMS (Transmit SMS) 短信网关 |
@@ -474,7 +475,7 @@ noti/
 ├── crates/
 │   ├── noti-cli/        # CLI 二进制 — 参数解析、输出格式化
 │   ├── noti-core/       # 核心抽象 — Provider trait、Registry、URL 解析
-│   ├── noti-providers/  # 125 个渠道实现
+│   ├── noti-providers/  # 126 个渠道实现
 │   ├── noti-queue/      # 异步消息队列 — 后台任务处理
 │   └── noti-server/     # REST API 服务器 — HTTP 端点、中间件
 ├── docs/                # VitePress 文档站点
@@ -485,7 +486,7 @@ noti/
 
 **设计原则：**
 - **零运行时** — 纯 Rust，静态链接，无解释器
-- **单一二进制** — 125 个渠道全部编译进去，无插件系统
+- **单一二进制** — 126 个渠道全部编译进去，无插件系统
 - **URL 优先** — 每个渠道均可通过 URI 方案寻址
 - **Agent 友好** — JSON 输出、退出码、确定性行为
 

@@ -124,6 +124,7 @@ pub fn parse_notification_url(input: &str) -> Result<ParsedUrl, NotiError> {
         "clickatell" => sms::parse_clickatell(path_part, &mut config)?,
         "bulksms" => sms::parse_bulksms(path_part, &mut config)?,
         "kavenegar" => sms::parse_kavenegar(path_part, &mut config)?,
+        "farazsms" => sms::parse_farazsms(path_part, &mut config)?,
         "msgbird" => sms::parse_messagebird(path_part, &mut config)?,
         "plivo" => sms::parse_plivo(path_part, &mut config)?,
         "burstsms" => sms::parse_burstsms(path_part, &mut config)?,

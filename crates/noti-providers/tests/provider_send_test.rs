@@ -1922,3 +1922,58 @@ mod discord_extended_tests {
         assert!(params.iter().any(|p| p.name == "avatar_url" && !p.required));
     }
 }
+
+// ======================== FarazSmsProvider tests ========================
+
+mod farazsms_tests {
+    use super::*;
+    use noti_providers::farazsms::FarazSmsProvider;
+
+    #[tokio::test]
+    async fn test_validate_config() {
+        let provider = FarazSmsProvider::new(client());
+        let good = ProviderConfig::new()
+            .set("api_key", "test-api-key")
+            .set("from", "3000505")
+            .set("to", "09121234567");
+        assert!(provider.validate_config(&good).is_ok());
+
+        let missing_key = ProviderConfig::new()
+            .set("from", "3000505")
+            .set("to", "09121234567");
+        assert!(provider.validate_config(&missing_key).is_err());
+
+        let missing_to = ProviderConfig::new()
+            .set("api_key", "test-api-key")
+            .set("from", "3000505");
+        assert!(provider.validate_config(&missing_to).is_err());
+
+        let missing_from = ProviderConfig::new()
+            .set("api_key", "test-api-key")
+            .set("to", "09121234567");
+        assert!(provider.validate_config(&missing_from).is_err());
+
+        assert!(provider.validate_config(&ProviderConfig::new()).is_err());
+    }
+
+    #[tokio::test]
+    async fn test_metadata() {
+        let provider = FarazSmsProvider::new(client());
+        assert_eq!(provider.name(), "farazsms");
+        assert_eq!(provider.url_scheme(), "farazsms");
+        assert!(!provider.description().is_empty());
+        assert!(!provider.example_url().is_empty());
+        let params = provider.params();
+        assert!(params.iter().any(|p| p.name == "api_key" && p.required));
+        assert!(params.iter().any(|p| p.name == "to" && p.required));
+        assert!(params.iter().any(|p| p.name == "from" && p.required));
+    }
+
+    #[tokio::test]
+    async fn test_send_missing_required_params() {
+        let provider = FarazSmsProvider::new(client());
+        let message = Message::text("Hello from test");
+        let result = provider.send(&message, &ProviderConfig::new()).await;
+        assert!(result.is_err());
+    }
+}
