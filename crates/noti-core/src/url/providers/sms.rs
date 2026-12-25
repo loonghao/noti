@@ -163,6 +163,23 @@ pub fn parse_kavenegar(path: &str, config: &mut ProviderConfig) -> Result<(), No
     Ok(())
 }
 
+pub fn parse_farazsms(path: &str, config: &mut ProviderConfig) -> Result<(), NotiError> {
+    let parts: Vec<&str> = path.splitn(3, '/').collect();
+    if parts.is_empty() || parts[0].is_empty() {
+        return Err(NotiError::UrlParse(
+            "farazsms:// requires an API key".into(),
+        ));
+    }
+    config.values.insert("api_key".into(), parts[0].to_string());
+    if parts.len() > 1 {
+        config.values.insert("from".into(), parts[1].to_string());
+    }
+    if parts.len() > 2 {
+        config.values.insert("to".into(), parts[2].to_string());
+    }
+    Ok(())
+}
+
 pub fn parse_messagebird(path: &str, config: &mut ProviderConfig) -> Result<(), NotiError> {
     if let Some((access_key, rest)) = path.split_once('@') {
         config
