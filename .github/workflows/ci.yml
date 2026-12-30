@@ -29,9 +29,9 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Setup vx
-        uses: loonghao/vx@main
+        uses: vx-org/vx@v0.9.42
         with:
-          version: "0.8.15"
+          version: "0.9.42"
           github-token: ${{ secrets.GITHUB_TOKEN }}
           cache-key-prefix: vx-0.8.15-${{ runner.os }}-${{ runner.arch }}
 
@@ -63,9 +63,9 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Setup vx
-        uses: loonghao/vx@main
+        uses: vx-org/vx@v0.9.42
         with:
-          version: "0.8.15"
+          version: "0.9.42"
           github-token: ${{ secrets.GITHUB_TOKEN }}
           cache-key-prefix: vx-0.8.15-${{ runner.os }}-${{ runner.arch }}
 
@@ -94,9 +94,9 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Setup vx
-        uses: loonghao/vx@main
+        uses: vx-org/vx@v0.9.42
         with:
-          version: "0.8.15"
+          version: "0.9.42"
           github-token: ${{ secrets.GITHUB_TOKEN }}
           cache-key-prefix: vx-0.8.15-${{ runner.os }}-${{ runner.arch }}
 
@@ -146,9 +146,9 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Setup vx
-        uses: loonghao/vx@main
+        uses: vx-org/vx@v0.9.42
         with:
-          version: "0.8.15"
+          version: "0.9.42"
           github-token: ${{ secrets.GITHUB_TOKEN }}
           cache-key-prefix: vx-0.8.15-${{ runner.os }}-${{ runner.arch }}
 
